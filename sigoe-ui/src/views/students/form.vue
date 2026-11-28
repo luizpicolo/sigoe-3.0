@@ -12,7 +12,7 @@ import { success, error } from '@/utils/sweetPopup2'
 // import { mask } from 'vue-the-mask'
 import { formatPhone } from '@/utils/phone'
 
-const vMask = mask
+// const vMask = mask
 const route = useRoute()
 const router = useRouter()
 const editing = !!route.params.id
