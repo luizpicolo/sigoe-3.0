@@ -5,6 +5,7 @@ import Sidebar from '@/components/sidebar.vue'
 import Button from '@/components/ui/button.vue'
 import Breadcrumb from '@/components/breadcrumb.vue'
 import Card from '@/components/ui/card.vue'
+import Input from '@/components/ui/input.vue'
 import Header from '@/components/header.vue'
 import { find as findStudent, create as createStudent, update as updateStudent } from '@/services/students'
 import { success, error } from '@/utils/sweetPopup2'
@@ -187,7 +188,7 @@ onMounted(loadStudent)
 
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Contato</label>
-                <input v-model="student.contact" type="tel" inputmode="tel" placeholder="(99)99999-9999" v-mask="['(##)####-####', '(##)#####-####']" class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm" />
+                <Input v-model="student.contact" type="text" inputmode="tel" placeholder="(99)99999-9999" v-mask="['(##) ####-####', '(##) #####-####']" />
               </div>
             </div>
           </Card>
