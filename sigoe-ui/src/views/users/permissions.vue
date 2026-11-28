@@ -253,7 +253,7 @@ onMounted(load)
                 </label>
 
                 <label v-if="isOccurrence(permission)" class="flex items-center gap-3 p-3 border border-gray-200 rounded-md cursor-pointer hover:bg-gray-50">
-                  <input v-model="permission.can_send_whatsapp" type="checkbox" class="w-5 h-5" />
+                  <input v-model="permission.can_send_whatsapp" disabled type="checkbox" class="w-5 h-5" />
                   <span class="text-sm text-gray-700">Envio via WhatsApp</span>
                 </label>
               </div>
