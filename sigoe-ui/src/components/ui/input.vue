@@ -17,6 +17,7 @@ defineProps({
     type: Boolean,
     default: false
   },
+  inputmode: String,
   modelValue: String
 })
 
@@ -33,10 +34,12 @@ defineEmits(['update:modelValue'])
       :name="name"
       :type="type"
       :required="required"
+      :inputmode="inputmode"
       :placeholder="placeholder"
       :value="modelValue"
       class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
       @input="$emit('update:modelValue', $event.target.value)"
+      v-bind="$attrs"
     />
   </div>
 </template>
