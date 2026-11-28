@@ -9,7 +9,7 @@ import Input from '@/components/ui/input.vue'
 import Header from '@/components/header.vue'
 import { find as findStudent, create as createStudent, update as updateStudent } from '@/services/students'
 import { success, error } from '@/utils/sweetPopup2'
-import { mask } from 'vue-the-mask'
+// import { mask } from 'vue-the-mask'
 import { formatPhone } from '@/utils/phone'
 
 const vMask = mask
@@ -188,7 +188,8 @@ onMounted(loadStudent)
 
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Contato</label>
-                <Input v-model="student.contact" type="text" inputmode="tel" placeholder="(99)99999-9999" v-mask="['(##) ####-####', '(##) #####-####']" />
+                <Input v-model="student.contact" type="text" inputmode="tel" placeholder="(99)99999-9999" />
+                <!-- <Input v-model="student.contact" type="text" inputmode="tel" placeholder="(99)99999-9999" v-mask="['(##) ####-####', '(##) #####-####']" /> -->
               </div>
             </div>
           </Card>
