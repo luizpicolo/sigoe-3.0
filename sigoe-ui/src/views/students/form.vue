@@ -93,7 +93,11 @@ const handleSubmit = async event => {
 
   try {
     if (editing) {
-      await updateStudent(studentId, payload)
+      const response = await updateStudent(studentId, payload)
+      if (response?.error) {
+        error(Array.isArray(response.error) ? response.error.join(', ') : response.error)
+        return
+      }
       if (await success('Dados do estudante atualizados com sucesso!')){
         await router.push(`/administrador/estudantes/visualizar/${studentId}`)
       }

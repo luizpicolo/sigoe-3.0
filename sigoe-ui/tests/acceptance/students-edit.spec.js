@@ -60,4 +60,18 @@ describe('edição de contato do estudante', () => {
       contact: '(11)98765-4321'
     }))
   })
+
+  it('não mostra sucesso nem navega quando a API rejeita a atualização', async () => {
+    const { error } = await import('@/utils/sweetPopup2')
+    mocks.update.mockResolvedValue({ student: null, error: ['Contato inválido'] })
+    const wrapper = mount(StudentForm, { global: { stubs } })
+    await flushPromises()
+
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(error).toHaveBeenCalledWith('Contato inválido')
+    expect(mocks.success).not.toHaveBeenCalled()
+    expect(mocks.push).not.toHaveBeenCalled()
+  })
 })

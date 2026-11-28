@@ -39,6 +39,33 @@ RSpec.describe 'Api::Students', type: :request do
       expect(student.reload.name).to eq('Estudante Atualizado')
     end
 
+    it 'persiste contato do responsável ao atualizar estudante' do
+      contact = '(11)98765-4321'
+
+      patch "/api/students/#{student.id}", params: { student: { contact: contact } }
+
+      expect(response).to have_http_status(:ok)
+      expect(student.reload.contact).to eq(contact)
+      expect(response.parsed_body.dig('student', 'contact')).to eq(contact)
+    end
+
+    it 'persiste contato do responsável ao cadastrar estudante' do
+      post '/api/students', params: {
+        student: {
+          name: 'Novo Estudante',
+          ra: '87654321',
+          course_id: student.course_id,
+          school_group_id: student.school_group_id,
+          contact: '(11)9876-5432',
+          password: 'password',
+          password_confirmation: 'password'
+        }
+      }
+
+      expect(response).to have_http_status(:created)
+      expect(response.parsed_body.dig('student', 'contact')).to eq('(11)9876-5432')
+    end
+
     it 'retorna erro ao criar estudante inválido' do
       post '/api/students', params: { student: { name: '' } }
       expect(response).to have_http_status(:unprocessable_content)
