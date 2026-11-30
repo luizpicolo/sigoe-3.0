@@ -12,7 +12,10 @@ class Api::IncidentAttachmentsController < ApplicationController
     authorize! :read, @incident
     attachment = @incident.attachments.find(params[:id])
     response.headers['Cache-Control'] = 'private, no-store'
-    send_file attachment.file.path, filename: attachment.file.file.original_filename,
+    # Read through CarrierWave instead of exposing/depending on the local
+    # filesystem path. This also works when the uploader is backed by remote
+    # storage in production.
+    send_data attachment.file.read, filename: attachment.file.filename,
               type: 'application/pdf', disposition: 'attachment'
   end
 

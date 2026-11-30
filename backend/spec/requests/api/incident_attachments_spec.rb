@@ -89,4 +89,26 @@ RSpec.describe 'Api::IncidentAttachments', type: :request do
       expect(response).to have_http_status(:no_content)
     end
   end
+
+  describe 'GET /api/incidents/:incident_id/attachments/:id' do
+    it 'retorna o PDF autenticado' do
+      attachment = create(:incident_attachment, incident: incident)
+
+      get "/api/incidents/#{incident.id}/attachments/#{attachment.id}"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq('application/pdf')
+      expect(response.body).to eq(File.binread(Rails.root.join('spec/fixtures/files/sample.pdf')))
+      expect(response.headers['Content-Disposition']).to include('attachment')
+    end
+
+    it 'exige autenticação' do
+      attachment = create(:incident_attachment, incident: incident)
+      sign_out admin
+
+      get "/api/incidents/#{incident.id}/attachments/#{attachment.id}"
+
+      expect(response).to have_http_status(:unauthorized)
+    end
+  end
 end
