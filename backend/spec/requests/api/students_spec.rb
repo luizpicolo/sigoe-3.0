@@ -28,7 +28,7 @@ RSpec.describe 'Api::Students', type: :request do
 
     it 'cria estudante' do
       expect do
-        post '/api/students', params: { student: { name: 'Novo Estudante', ra: '87654321', course_id: student.course_id, school_group_id: student.school_group_id, password: 'password', password_confirmation: 'password' } }
+        post '/api/students', params: { student: { name: 'Novo Estudante', ra: '87654321', course_id: student.course_id, school_group_id: student.school_group_id } }
       end.to change(Student, :count).by(1)
       expect(response).to have_http_status(:created)
     end
@@ -56,9 +56,7 @@ RSpec.describe 'Api::Students', type: :request do
           ra: '87654321',
           course_id: student.course_id,
           school_group_id: student.school_group_id,
-          contact: '(11)9876-5432',
-          password: 'password',
-          password_confirmation: 'password'
+          contact: '(11)9876-5432'
         }
       }
 

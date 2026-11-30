@@ -20,8 +20,6 @@ const student = ref({
   name: '',
   cpf: '',
   birthdate: '',
-  password: '',
-  confirmPassword: '',
   responsible: '',
   contact: ''
 })
@@ -53,8 +51,6 @@ const loadStudent = async () => {
       name: data.name || '',
       cpf: data.cpf || '',
       birthdate: data.birth_date || '',
-      password: '',
-      confirmPassword: '',
       responsible: data.responsible || data.responsible_contact || '',
       contact: data.contact || ''
     }
@@ -68,16 +64,6 @@ const loadStudent = async () => {
 const handleSubmit = async event => {
   event.preventDefault()
 
-  if (student.value.password && student.value.password !== student.value.confirmPassword) {
-    error('As senhas não coincidem.')
-    return
-  }
-
-  if (!editing && !student.value.password) {
-    error('Informe uma senha para assinatura digital.')
-    return
-  }
-
   isSubmitting.value = true
 
   const payload = {
@@ -85,9 +71,7 @@ const handleSubmit = async event => {
     cpf: student.value.cpf,
     birth_date: student.value.birthdate,
     responsible: student.value.responsible,
-    contact: String(student.value.contact || ''),
-    password: student.value.password,
-    password_confirmation: student.value.confirmPassword
+    contact: String(student.value.contact || '')
   }
 
   try {
@@ -169,17 +153,6 @@ onMounted(loadStudent)
               </div>
             </div>
 
-            <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Senha para assinatura digital</label>
-                <Input v-model="student.password" type="password" :placeholder="editing ? '••••••••' : '••••••••'" :required="!editing" />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Confirmar senha</label>
-                <Input v-model="student.confirmPassword" type="password" placeholder="••••••••" :required="!editing" />
-              </div>
-            </div> -->
           </Card>
 
           <Card customClass="mb-4">

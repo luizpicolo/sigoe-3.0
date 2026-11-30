@@ -40,7 +40,7 @@ class Api::StudentsController < ApplicationController
 
   def update
     authorize! :update, Student
-    attributes = check_password(student_params)
+    attributes = student_params
 
     if @student.update(attributes)
       render json: { student: student_json(@student, detailed: true) }
@@ -92,16 +92,8 @@ class Api::StudentsController < ApplicationController
     "#{request.base_url}#{photo.start_with?('/') ? '' : '/'}#{photo}"
   end
 
-  def check_password(attributes)
-    if attributes[:password].blank?
-      attributes.delete(:password)
-      attributes.delete(:password_confirmation)
-    end
-    attributes
-  end
-
   def student_params
-    attributes = params.require(:student).permit(:name, :cpf, :birth_date, :responsible, :responsible_contact, :contact, :password, :password_confirmation, :ra, :enrollment, :course_situation, :course_id, :school_group_id)
+    attributes = params.require(:student).permit(:name, :cpf, :birth_date, :responsible, :responsible_contact, :contact, :ra, :enrollment, :course_situation, :course_id, :school_group_id)
     validate_campus_links!(attributes, course_id: Course, school_group_id: SchoolGroup)
   end
 

@@ -26,7 +26,6 @@
 
 FactoryBot.define do
   factory :student do
-    pwd = Faker::Internet.password
     name { Faker::Name.name }
     course factory: :course
     school_group factory: :school_group
@@ -35,8 +34,6 @@ FactoryBot.define do
     responsible { Faker::Name.name }
     responsible_contact { Faker::Internet.email }
     contact { Faker::Internet.email }
-    password { pwd }
-    password_confirmation { pwd }
     course_situation { 'Em curso' }
   end
 end

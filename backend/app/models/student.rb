@@ -25,8 +25,6 @@
 #
 
 class Student < ApplicationRecord
-  has_secure_password
-
   mount_uploader :photo, StudentUploader
   include SearchCop
 
@@ -87,11 +85,6 @@ class Student < ApplicationRecord
         birth_date: attributes[5],
         course_situation: attributes[7]
     }
-    check_password(student, params)
-  end
-
-  def self.check_password(student, params)
-    params['password'] = rand(11_111_111..99_999_999).to_s if student.password.nil?
     params
   end
 end
