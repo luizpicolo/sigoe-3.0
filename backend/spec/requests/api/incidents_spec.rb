@@ -4,6 +4,32 @@ RSpec.describe 'Api::Incidents', type: :request do
   let!(:admin) { create(:user, admin: true) }
   let!(:incident) { create(:incident, course: create(:course, polo: admin.polo)) }
 
+  describe 'acesso público por token' do
+    it 'retorna a ocorrência com token válido sem autenticação' do
+      token = incident.issue_public_access_token!
+
+      get "/api/incidents/public/#{token}"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body.dig('incident', 'id')).to eq(incident.id)
+    end
+
+    it 'não aceita token inválido' do
+      get '/api/incidents/public/token-invalido'
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it 'não aceita token expirado' do
+      token = incident.issue_public_access_token!
+      incident.update!(public_access_token_expires_at: 1.minute.ago)
+
+      get "/api/incidents/public/#{token}"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe 'sem autenticação' do
     it 'retorna não autorizado' do
       get '/api/incidents'

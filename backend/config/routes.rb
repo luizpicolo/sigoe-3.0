@@ -8,6 +8,7 @@ Rails.application.routes.draw do
   end
 
   namespace :api, defaults: { format: :json } do
+    get 'incidents/public/:token', to: 'incidents#public_show'
     resources :users, only: [:index, :show, :create, :update, :destroy] do
       collection { get :validation }
       collection { get :options }

@@ -1,5 +1,10 @@
+require 'digest'
+require 'securerandom'
+
 class Incident < ApplicationRecord
   include SearchCop
+
+  PUBLIC_ACCESS_TOKEN_TTL = 30.days
 
   validates :user, :assistant, :description, :date_incident, :time_incident, :type_incident, presence: true
   validates :visibility, presence: true, inclusion: { in: %w[public private] }
@@ -91,5 +96,24 @@ class Incident < ApplicationRecord
 
   def self.ordenation_attributes
     [%w[ID id], %w[Estudante student_id], %w[Data date_incident], %w[Turma course_id]]
+  end
+
+  def issue_public_access_token!
+    raw_token = SecureRandom.urlsafe_base64(32)
+    update_columns(
+      public_access_token_digest: Digest::SHA256.hexdigest(raw_token),
+      public_access_token_expires_at: PUBLIC_ACCESS_TOKEN_TTL.from_now,
+      updated_at: Time.current
+    )
+    raw_token
+  end
+
+  def self.find_by_public_access_token(token)
+    return if token.blank?
+
+    digest = Digest::SHA256.hexdigest(token)
+    where(public_access_token_digest: digest)
+      .where('public_access_token_expires_at IS NULL OR public_access_token_expires_at > ?', Time.current)
+      .first
   end
 end

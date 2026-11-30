@@ -18,6 +18,11 @@ export const find = async id => {
   return response.data
 }
 
+export const findPublic = async token => {
+  const response = await axios.get(`${BASE_URL}/api/incidents/public/${encodeURIComponent(token)}`)
+  return response.data
+}
+
 export const create = async incident => {
   try {
     const response = await axios.post(`${BASE_URL}/api/incidents`, { incident }, config())

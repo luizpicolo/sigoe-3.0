@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -78,10 +78,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_100000) do
     t.bigint "type_incident_id"
     t.bigint "sector_id"
     t.string "visibility", default: "public", null: false
+    t.string "public_access_token_digest"
+    t.datetime "public_access_token_expires_at"
     t.index ["assistant_id"], name: "index_incidents_on_assistant_id"
     t.index ["course_id"], name: "index_incidents_on_course_id"
     t.index ["date_incident"], name: "index_incidents_on_date_incident"
     t.index ["institution"], name: "index_incidents_on_institution"
+    t.index ["public_access_token_digest"], name: "index_incidents_on_public_access_token_digest", unique: true
     t.index ["school_group_id"], name: "index_incidents_on_school_group_id"
     t.index ["sector_id"], name: "index_incidents_on_sector_id"
     t.index ["student_id"], name: "index_incidents_on_student_id"

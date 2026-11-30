@@ -6,7 +6,7 @@ require 'json'
 class Api::IncidentsController < ApplicationController
   include ParamsSearch
 
-  before_action :authenticate_user!
+  skip_before_action :authenticate_user!, only: :public_show
   before_action :set_incident, only: %i[show update destroy send_whatsapp]
 
   def index
@@ -30,6 +30,13 @@ class Api::IncidentsController < ApplicationController
   def show
     authorize! :read, Incident
     render json: { incident: incident_json(@incident) }
+  end
+
+  def public_show
+    incident = Incident.find_by_public_access_token(params[:token])
+    return render json: { error: 'Link inválido ou expirado.' }, status: :not_found unless incident
+
+    render json: { incident: public_incident_json(incident) }
   end
 
   def create
@@ -136,6 +143,18 @@ class Api::IncidentsController < ApplicationController
       'time_incident' => incident.time_incident&.strftime('%H:%M'),
       'attachments' => incident.attachments.map { |attachment| attachment_json(attachment) }
     )
+  end
+
+  def public_incident_json(incident)
+    incident.as_json(only: %i[id date_incident time_incident description soluction is_resolved sanction type_student visibility institution], include: {
+      student: { only: %i[name ra] },
+      course: { only: %i[name initial], include: { polo: { only: %i[name] } } },
+      school_group: { only: %i[name identifier] },
+      type_incident: { only: %i[name] },
+      assistant: { only: %i[name] },
+      student_duties: { only: %i[id item] },
+      prohibition_and_responsibilities: { only: %i[id item] }
+    }).merge('time_incident' => incident.time_incident&.strftime('%H:%M'))
   end
 
   def attachment_json(attachment)

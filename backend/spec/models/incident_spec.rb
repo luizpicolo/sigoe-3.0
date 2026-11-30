@@ -137,6 +137,25 @@ RSpec.describe Incident, type: :model do
     end
   end
 
+  describe 'public access token' do
+    let(:incident) { create(:incident) }
+
+    it 'generates a token that finds only the matching incident' do
+      token = incident.issue_public_access_token!
+
+      expect(token).to be_present
+      expect(Incident.find_by_public_access_token(token)).to eq(incident)
+      expect(Incident.find_by_public_access_token("#{token}x")).to be_nil
+    end
+
+    it 'rejects an expired token' do
+      token = incident.issue_public_access_token!
+      incident.update_columns(public_access_token_expires_at: 1.minute.ago)
+
+      expect(Incident.find_by_public_access_token(token)).to be_nil
+    end
+  end
+
   describe '.by_years' do
     let(:polo) { FactoryBot.create(:polo) }
     let(:course) { FactoryBot.create(:course, polo: polo) }

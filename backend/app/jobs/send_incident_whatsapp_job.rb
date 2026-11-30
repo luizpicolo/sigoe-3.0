@@ -10,6 +10,8 @@ class SendIncidentWhatsappJob < ApplicationJob
   retry_on Net::OpenTimeout, Net::ReadTimeout, Errno::ECONNREFUSED, Errno::EHOSTUNREACH, SocketError,
            wait: :polynomially_longer, attempts: 5
 
+  PUBLIC_APP_URL = ENV.fetch('PUBLIC_APP_URL', 'https://sigoe.na.ifms.edu.br').freeze
+
   def perform(incident_id)
     incident = Incident.includes(:student).find_by(id: incident_id)
     return unless incident
@@ -19,13 +21,14 @@ class SendIncidentWhatsappJob < ApplicationJob
     return if phone.blank?
 
     phone = "55#{phone}" unless phone.start_with?('55')
+    public_token = incident.issue_public_access_token!
     payload = {
       to: phone,
       nome: student&.responsible,
       data: incident.date_incident&.strftime('%d/%m/%Y'),
       filho: student&.name,
       descricao: incident.description,
-      link: "https://sigoe.na.ifms.edu.br/ocorrencias/ocorrencias/visualizar/#{incident.id}"
+      link: "#{PUBLIC_APP_URL.chomp('/')}/ocorrencias/ocorrencias/publica/#{public_token}"
     }
 
     missing_fields = payload.select { |_field, value| value.blank? }.keys
