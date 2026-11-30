@@ -9,7 +9,9 @@ import Input from '@/components/ui/input.vue'
 import Header from '@/components/header.vue'
 import { find as findStudent, create as createStudent, update as updateStudent } from '@/services/students'
 import { success, error } from '@/utils/sweetPopup2'
-import { formatPhone } from '@/utils/phone'
+import { mask } from 'vue-the-mask';
+
+const vMask = mask
 
 const route = useRoute()
 const router = useRouter()
@@ -86,18 +88,14 @@ const handleSubmit = async event => {
     cpf: student.value.cpf,
     birth_date: student.value.birthdate,
     responsible: student.value.responsible,
-    contact: formatPhone(student.value.contact),
+    contact: String(student.value.contact || '').replace(/\D/g, ''),
     password: student.value.password,
     password_confirmation: student.value.confirmPassword
   }
 
   try {
     if (editing) {
-      const response = await updateStudent(studentId, payload)
-      if (response?.error) {
-        error(Array.isArray(response.error) ? response.error.join(', ') : response.error)
-        return
-      }
+      await updateStudent(studentId, payload)
       if (await success('Dados do estudante atualizados com sucesso!')){
         await router.push(`/administrador/estudantes/visualizar/${studentId}`)
       }
@@ -162,7 +160,7 @@ onMounted(loadStudent)
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Senha para assinatura digital</label>
                 <Input v-model="student.password" type="password" :placeholder="editing ? '••••••••' : '••••••••'" :required="!editing" />
@@ -172,7 +170,7 @@ onMounted(loadStudent)
                 <label class="block text-sm font-medium text-gray-700 mb-1">Confirmar senha</label>
                 <Input v-model="student.confirmPassword" type="password" placeholder="••••••••" :required="!editing" />
               </div>
-            </div>
+            </div> -->
           </Card>
 
           <Card customClass="mb-4">
@@ -190,7 +188,7 @@ onMounted(loadStudent)
 
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Contato</label>
-                <Input v-model="student.contact" type="tel" inputmode="tel" placeholder="(99)99999-9999" @input="student.contact = formatPhone($event.target.value)" />
+                <Input v-model="student.contact" type="text" placeholder="(99) 9999-9999" v-mask="['(##) ####-####', '(##) #####-####']"/>
               </div>
             </div>
           </Card>
