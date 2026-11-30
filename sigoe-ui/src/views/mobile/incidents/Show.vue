@@ -59,6 +59,13 @@ const formatDate = x => x ? new Date(x + 'T00:00:00').toLocaleDateString('pt-BR'
           <div><dt class="text-gray-500">Descrição</dt><dd class="whitespace-pre-wrap">{{ incident.description || '-' }}</dd></div>
         </dl>
       </section>
+      
+      <section v-if="can('occurrences','sanction')" class="space-y-4">
+        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Status</h2><p class="text-sm">Sanção: {{ sanctionLabels[incident.sanction] || 'Nenhuma' }}</p><p class="mt-2 text-sm">Resolvida: {{ incident.is_resolved ? 'Sim' : 'Não' }}</p></div>
+        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Direitos e deveres</h2><ul class="space-y-2 text-sm"><li v-for="x in incident.student_duties" :key="x.id">{{ x.item }}</li><li v-if="!incident.student_duties?.length" class="text-gray-500">Nenhum item.</li></ul></div>
+        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Proibições</h2><ul class="space-y-2 text-sm"><li v-for="x in incident.prohibition_and_responsibilities" :key="x.id">{{ x.item }}</li><li v-if="!incident.prohibition_and_responsibilities?.length" class="text-gray-500">Nenhum item.</li></ul></div>
+        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Solução</h2><p class="whitespace-pre-wrap text-sm">{{ incident.soluction || 'Nenhuma solução descrita.' }}</p></div>
+      </section>
       <section v-if="can('occurrences','can_send_whatsapp')" class="rounded-xl bg-white p-4 shadow-sm">
         <h2 class="mb-3 font-semibold">Ações</h2>
         <button
@@ -70,12 +77,6 @@ const formatDate = x => x ? new Date(x + 'T00:00:00').toLocaleDateString('pt-BR'
           {{ isSendingWhatsapp ? 'Enviando...' : whatsappSent ? 'Enviado ao responsável' : 'Enviar ao responsável pelo WhatsApp' }}
         </button>
         <p v-if="!incident.student?.contact" class="mt-2 text-xs text-gray-500">Não há contato do responsável cadastrado.</p>
-      </section>
-      <section v-if="can('occurrences','sanction')" class="space-y-4">
-        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Status</h2><p class="text-sm">Sanção: {{ sanctionLabels[incident.sanction] || 'Nenhuma' }}</p><p class="mt-2 text-sm">Resolvida: {{ incident.is_resolved ? 'Sim' : 'Não' }}</p></div>
-        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Direitos e deveres</h2><ul class="space-y-2 text-sm"><li v-for="x in incident.student_duties" :key="x.id">{{ x.item }}</li><li v-if="!incident.student_duties?.length" class="text-gray-500">Nenhum item.</li></ul></div>
-        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Proibições</h2><ul class="space-y-2 text-sm"><li v-for="x in incident.prohibition_and_responsibilities" :key="x.id">{{ x.item }}</li><li v-if="!incident.prohibition_and_responsibilities?.length" class="text-gray-500">Nenhum item.</li></ul></div>
-        <div class="rounded-xl bg-white p-4 shadow-sm"><h2 class="mb-3 font-semibold">Solução</h2><p class="whitespace-pre-wrap text-sm">{{ incident.soluction || 'Nenhuma solução descrita.' }}</p></div>
       </section>
       <div class="grid grid-cols-2 gap-2">
         <button v-if="can('occurrences','update')" class="rounded-lg bg-blue-600 px-3 py-3 text-sm text-white" @click="router.push('/mobile/incidents/' + incident.id + '/edit')">Editar</button>
