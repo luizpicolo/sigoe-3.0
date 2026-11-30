@@ -9,9 +9,6 @@ import Input from '@/components/ui/input.vue'
 import Header from '@/components/header.vue'
 import { find as findStudent, create as createStudent, update as updateStudent } from '@/services/students'
 import { success, error } from '@/utils/sweetPopup2'
-import { mask } from 'vue-the-mask';
-
-const vMask = mask
 
 const route = useRoute()
 const router = useRouter()
@@ -88,19 +85,31 @@ const handleSubmit = async event => {
     cpf: student.value.cpf,
     birth_date: student.value.birthdate,
     responsible: student.value.responsible,
-    contact: String(student.value.contact || '').replace(/\D/g, ''),
+    contact: String(student.value.contact || ''),
     password: student.value.password,
     password_confirmation: student.value.confirmPassword
   }
 
   try {
     if (editing) {
-      await updateStudent(studentId, payload)
+      const response = await updateStudent(studentId, payload)
+      if (response?.error || !response?.student) {
+        const message = Array.isArray(response?.error) ? response.error.join(', ') : response?.error
+        error(message || 'Erro ao atualizar estudante.')
+        return
+      }
+
       if (await success('Dados do estudante atualizados com sucesso!')){
         await router.push(`/administrador/estudantes/visualizar/${studentId}`)
       }
     } else {
       const response = await createStudent(payload)
+      if (response?.error || !response?.student) {
+        const message = Array.isArray(response?.error) ? response.error.join(', ') : response?.error
+        error(message || 'Erro ao cadastrar estudante.')
+        return
+      }
+
       if (await success('Estudante cadastrado com sucesso!')){
         await router.push(`/administrador/estudantes/visualizar/${response.student.id}`)
       }
@@ -151,7 +160,7 @@ onMounted(loadStudent)
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">CPF</label>
-                <Input v-model="student.cpf" type="text" placeholder="000.000.000-00" v-mask="'###.###.###-##'" required />
+                <Input v-model="student.cpf" type="text" placeholder="000.000.000-00" mask="###.###.###-##" required />
               </div>
 
               <div>
@@ -188,7 +197,7 @@ onMounted(loadStudent)
 
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Contato</label>
-                <Input v-model="student.contact" type="text" placeholder="(99) 9999-9999" v-mask="['(##) ####-####', '(##) #####-####']"/>
+                <Input v-model="student.contact" type="text" inputmode="tel" placeholder="(99)99999-9999" :mask="['(##)####-####', '(##)#####-####']" />
               </div>
             </div>
           </Card>

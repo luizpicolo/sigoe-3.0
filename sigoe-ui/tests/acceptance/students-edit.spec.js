@@ -41,7 +41,7 @@ describe('edição de contato do estudante', () => {
       cpf: '12345678901',
       birth_date: '2005-01-01'
     } })
-    mocks.update.mockResolvedValue({ error: null })
+    mocks.update.mockResolvedValue({ student: { id: 15 }, error: null })
     mocks.success.mockResolvedValue(true)
   })
 
