@@ -1,9 +1,6 @@
-import makeWASocket, {
-  useMultiFileAuthState,
-  DisconnectReason,
-  fetchLatestWaWebVersion
-} from "@whiskeysockets/baileys"
+import makeWASocket, { useMultiFileAuthState, DisconnectReason, fetchLatestWaWebVersion } from "@whiskeysockets/baileys"
 import qrcode from "qrcode-terminal"
+import { padronize_phone_number } from "./helpers" 
 
 let socket
 let tentativas = 0
@@ -55,5 +52,5 @@ export async function iniciarWhatsApp() {
 }
 
 export async function enviarMensagem(to, message) {
-  return socket.sendMessage(`${to}@s.whatsapp.net`, { text: message })
+  return socket.sendMessage(`${padronize_phone_number(to)}@s.whatsapp.net`, { text: message })
 }
