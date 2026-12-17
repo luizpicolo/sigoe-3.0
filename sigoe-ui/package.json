@@ -23,23 +23,23 @@
     "@fortawesome/vue-fontawesome": "^3.3.3",
     "@hennge/vue3-pagination": "^1.0.17",
     "@tailwindcss/vite": "^4.3.5",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "dotenv": "^18.0.10",
-    "sweetalert2": "^11.26.25",
-    "vue": "^3.5.46",
-    "vue-router": "^5.5.1",
+    "sweetalert2": "^11.26.28",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.3",
     "vue-the-mask": "^0.11.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.11",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "jsdom": "^31.0.1",
-    "postcss": "^8.5.33",
+    "jsdom": "^31.3.0",
+    "postcss": "^8.5.35",
     "prettier": "3.10.1",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.8",
+    "vite": "^8.4.4",
     "vite-plugin-vue-devtools": "^8.2.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
